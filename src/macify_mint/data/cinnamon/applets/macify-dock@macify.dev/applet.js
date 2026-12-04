@@ -142,7 +142,9 @@ class DockItem {
             ? new St.Icon({gicon: new Gio.ThemedIcon({names: ['view-app-grid-symbolic', 'view-app-grid']}),
                 icon_size: Math.round(size * 0.6), style_class: 'macify-dock-grid'})
             : this.trash
-            ? new St.Icon({icon_name: this.dock.trashFull ? 'user-trash-full' : 'user-trash', icon_size: size})
+            // Full color: Cinnamon's St.Icon defaults to the symbolic (line) version.
+            ? new St.Icon({icon_name: this.dock.trashFull ? 'user-trash-full' : 'user-trash', icon_size: size,
+                icon_type: St.IconType.FULLCOLOR})
             : this.app.create_icon_texture(size);
         this._iconBox.replace_child(this._icon, icon);
         this._icon = icon;
