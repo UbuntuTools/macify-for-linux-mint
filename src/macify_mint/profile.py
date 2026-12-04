@@ -116,6 +116,22 @@ def dock_icon_size(pixels: int) -> str:
     return f"{(index + 0.5) / len(DOCK_ICON_SIZES):.4f}"
 
 
+# Cinnamon applets, as panel:zone:order:uuid:id. Panel 1 is the menu bar, panel 2 the dock.
+MENU_BAR_AND_DOCK = (
+    "panel1:left:0:menu@cinnamon.org:0",
+    "panel1:right:0:systray@cinnamon.org:3",
+    "panel1:right:1:xapp-status@cinnamon.org:4",
+    "panel1:right:2:notifications@cinnamon.org:5",
+    "panel1:right:3:removable-drives@cinnamon.org:7",
+    "panel1:right:4:keyboard@cinnamon.org:8",
+    "panel1:right:5:network@cinnamon.org:10",
+    "panel1:right:6:sound@cinnamon.org:11",
+    "panel1:right:7:power@cinnamon.org:12",
+    "panel1:right:8:calendar@cinnamon.org:13",
+    "panel2:center:0:grouped-window-list@cinnamon.org:2",
+)
+
+
 def settings(choices: Choices) -> dict:
     """Cinnamon's settings for the Macify look (Linux Mint).
 
@@ -170,6 +186,14 @@ def settings(choices: Choices) -> dict:
             "night-light-schedule-mode": q("manual"),
             "night-light-schedule-from": "0.0",
             "night-light-schedule-to": "24.0",
+        },
+        # Like a Mac: a thin menu bar at the top and the apps in a dock at the bottom. Applet ids
+        # are Mint's own, so each applet keeps its settings.
+        "org.cinnamon": {
+            "panels-enabled": "['1:0:top', '2:0:bottom']",
+            "panels-height": "['1:28', '2:56']",
+            "panels-autohide": "['1:false', '2:intel']" if choices.dock_autohide else "['1:false', '2:false']",
+            "enabled-applets": q_list(*MENU_BAR_AND_DOCK),
         },
         # Cmd (Super) + ` switches between windows of the same app, like macOS.
         "org.cinnamon.desktop.keybindings.wm": {
