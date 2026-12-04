@@ -18,6 +18,7 @@ const Clutter = imports.gi.Clutter;
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
 const Main = imports.ui.main;
+const Meta = imports.gi.Meta;
 const PopupMenu = imports.ui.popupMenu;
 const St = imports.gi.St;
 const Util = imports.misc.util;
@@ -215,6 +216,7 @@ class MacifyDock extends Applet.Applet {
         this.actor.add_actor(this._box);
         this._box.connect('motion-event', () => this._magnify());
         this._box.connect('leave-event', () => this._settle());
+        this._box.connect('notify::allocation', () => this._queueIconGeometry());
 
         this._label = new St.Label({style_class: 'macify-dock-label', visible: false});
         Main.uiGroup.add_actor(this._label);
@@ -306,6 +308,7 @@ class MacifyDock extends Applet.Applet {
             height: Math.round(this.iconSize * 0.7)}));
         this._box.add_child(trash.actor);
         this._items = [...items, trash];
+        this._queueIconGeometry();
     }
 
     // Launchpad is Mint's own app menu, opened from the dock. Its panel button stays in the
@@ -327,6 +330,25 @@ class MacifyDock extends Applet.Applet {
             menu.on_applet_clicked(null);
         else
             Util.spawnCommandLine('cinnamon-menu-editor');
+    }
+
+    // Each window learns where its app's icon is: minimizing (the magic lamp) goes there.
+    _queueIconGeometry() {
+        if (this._geometryId)
+            return;
+        this._geometryId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            this._geometryId = 0;
+            for (const item of this._items) {
+                if (!item.app || !item.actor.mapped)
+                    continue;
+                const [x, y] = item.actor.get_transformed_position();
+                const size = this.iconSize;
+                const rect = new Meta.Rectangle({x: Math.round(x + (item.actor.width - size) / 2), y: Math.round(y),
+                    width: size, height: size});
+                windowsOf(item.app).forEach(win => win.set_icon_geometry(rect));
+            }
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     // ---------- magnification ----------
@@ -502,6 +524,8 @@ class MacifyDock extends Applet.Applet {
     }
 
     on_applet_removed_from_panel() {
+        if (this._geometryId)
+            GLib.source_remove(this._geometryId);
         this._signals.forEach(([object, id]) => object.disconnect(id));
         if (this._laterId)
             GLib.source_remove(this._laterId);

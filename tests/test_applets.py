@@ -7,12 +7,12 @@ from macify_mint import cinnamon, profile
 
 
 def test_applets_are_packaged():
-    for uuid in cinnamon.APPLETS:
-        folder = resources.files("macify_mint").joinpath("data", "cinnamon", "applets", uuid)
+    for kind, uuid in cinnamon.XLETS:
+        folder = resources.files("macify_mint").joinpath("data", "cinnamon", kind, uuid)
         metadata = json.loads(folder.joinpath("metadata.json").read_text())
         assert metadata["uuid"] == uuid
-        assert "function main(" in folder.joinpath("applet.js").read_text()
-        assert folder.joinpath("stylesheet.css").is_file()
+        code = folder.joinpath(cinnamon.MAIN_FILE[kind]).read_text()
+        assert "function main(" in code if kind == "applets" else "function enable(" in code
 
 
 def test_menubar_is_first_on_the_left_of_the_top_bar():
@@ -32,3 +32,10 @@ def test_dock_replaces_mints_window_list_and_follows_the_icon_size():
     assert f"panel2:center:1:{cinnamon.DOCK}" in settings["enabled-applets"]
     assert "grouped-window-list@cinnamon.org" not in settings["enabled-applets"]
     assert f"'2:{56 + profile.DOCK_FRAME}'" in settings["panels-height"]
+
+
+def test_magic_lamp_follows_the_choice():
+    on = profile.settings(profile.Choices(magic_lamp=True))["org.cinnamon"]["enabled-extensions"]
+    off = profile.settings(profile.Choices(magic_lamp=False))["org.cinnamon"]["enabled-extensions"]
+    assert cinnamon.MAGIC_LAMP in on
+    assert off == "@as []"

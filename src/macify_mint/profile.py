@@ -198,6 +198,8 @@ def settings(choices: Choices) -> dict:
             "panels-height": f"['1:28', '2:{choices.dock_size + DOCK_FRAME}']",
             "panels-autohide": "['1:false', '2:intel']" if choices.dock_autohide else "['1:false', '2:false']",
             "enabled-applets": q_list(*MENU_BAR_AND_DOCK),
+            # Minimizing into the Dock icon, like the macOS genie effect.
+            "enabled-extensions": q_list("macify-magic-lamp@macify.dev") if choices.magic_lamp else "@as []",
         },
         # Cmd (Super) + ` switches between windows of the same app, like macOS.
         "org.cinnamon.desktop.keybindings.wm": {
