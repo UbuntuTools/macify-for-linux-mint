@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 
 from .assets import CONFIG_DIR, WALLPAPER_DIR, load_config, save_config_value
-from .colors import ACCENT_COLORS, accent_for_wallpaper, top_brightness
+from .colors import ACCENT_COLORS, accent_for_wallpaper, glass_tint, top_brightness
 
 DEFAULT_WALLPAPER = "lilac.jpg"  # con su versión oscura, lilac-dark.jpg
 
@@ -76,8 +76,28 @@ def _bar_text(wallpaper: Path) -> str:
 def look(choices: Choices) -> dict:
     """Lo que Macify Menubar ajusta en vivo: el texto de la barra según el fondo, y el aspecto
     aplicado (si se cambia desde el Centro de control, Macify adapta el resto)."""
-    bar = _bar_text(wallpaper_path(choices))
-    return {"appearance": choices.appearance, "bar": {"light": bar, "dark": bar}}
+    wallpaper = wallpaper_path(choices)
+    bar = _bar_text(wallpaper)
+    return {"appearance": choices.appearance, "bar": {"light": bar, "dark": bar}, "dock": _dock_glass(wallpaper)}
+
+
+# Cinnamon has no blur behind the dock, so its glass is a little less see-through than on GNOME.
+DOCK_GLASS_ALPHA = 0.55
+
+
+def _dock_glass(wallpaper: Path) -> dict:
+    """Macify Dock's glass for each appearance: tinted with the wallpaper, as on GNOME."""
+    glass = {}
+    for name, dark in (("dark", True), ("light", False)):
+        plain = (0.12, 0.12, 0.14) if dark else (1.0, 1.0, 1.0)
+        rgb = glass_tint(wallpaper, dark)[:3] if wallpaper.exists() else plain
+        red, green, blue = (round(c * 255) for c in rgb)
+        glass[name] = {
+            "background": f"rgba({red}, {green}, {blue}, {DOCK_GLASS_ALPHA})",
+            "border": "rgba(255, 255, 255, 0.18)" if dark else "rgba(255, 255, 255, 0.6)",
+            "separator": "rgba(255, 255, 255, 0.25)" if dark else "rgba(0, 0, 0, 0.15)",
+        }
+    return glass
 
 
 def write_look(choices: Choices) -> None:

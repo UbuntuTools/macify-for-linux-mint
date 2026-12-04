@@ -32,6 +32,12 @@ ICON_SIZE = 512
 OVERRIDES_DIR = HOME / ".local" / "share" / "applications"
 OVERRIDE_MARK = "X-Macify-Override=true"
 OWN_ICONS = {"dev.macify.Macify"}  # ya tienen forma de macOS
+# Mint apps whose icon name is a generic one: WhiteSur draws it, but not as the Mac app. They
+# get the icon of the app they stand for, as Macify shows it on GNOME.
+MAC_EQUIVALENTS = {
+    "cinnamon-settings.desktop": "org.gnome.Settings",  # System Settings' gear
+    "cinnamon-screenshot.desktop": "org.gnome.Screenshot",
+}
 KIRO_ICON_PATHS = (
     Path("/usr/share/kiro/resources/app/resources/linux/code.png"),
     Path("/opt/kiro/resources/app/resources/linux/code.png"),
@@ -575,6 +581,16 @@ def generate(dry_run: bool, log) -> int:
         icon = entry["Icon"]
         stem = desktop_id.removesuffix(".desktop")
         app = entry.get("Name", stem)
+        equivalent = MAC_EQUIVALENTS.get(desktop_id)
+        if equivalent in mac and icon != equivalent:
+            if path.parent != OVERRIDES_DIR:
+                overrides_wanted.add(desktop_id)
+                if not dry_run:
+                    OVERRIDES_DIR.mkdir(parents=True, exist_ok=True)
+                    changed |= _write_if_changed(
+                        OVERRIDES_DIR / desktop_id, _override_text(path, equivalent, classes.get(desktop_id))
+                    )
+            continue
         known_icon = _known_app_icon(desktop_id, entry)
         if known_icon is not None or icon.startswith("/"):
             if path.parent == OVERRIDES_DIR:

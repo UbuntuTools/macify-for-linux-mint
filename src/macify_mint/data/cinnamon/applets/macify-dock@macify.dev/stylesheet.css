@@ -10,15 +10,24 @@
 
 .macify-dock-box {
     margin-bottom: 6px;
-    padding: 6px 8px;
-    spacing: 4px;
-    border-radius: 18px;
-    background-color: rgba(40, 40, 46, 0.55);
+    padding: 6px 10px;
+    spacing: 10px;
+    border-radius: 24px;
+    background-color: rgba(36, 36, 42, 0.55);
     border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .macify-dock-item {
     padding: 0;
+}
+
+/* A soft shadow under every icon, as on GNOME's Macify dock. */
+.macify-dock-icon StIcon {
+    icon-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.macify-dock-grid {
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .macify-dock-badge {
