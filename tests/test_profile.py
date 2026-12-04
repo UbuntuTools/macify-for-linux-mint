@@ -26,4 +26,4 @@ def test_window_buttons_on_the_left():
 def test_menu_bar_on_top_and_dock_at_the_bottom():
     panels = profile.settings(profile.Choices())["org.cinnamon"]
     assert panels["panels-enabled"] == "['1:0:top', '2:0:bottom']"
-    assert "panel2:center:1:grouped-window-list@cinnamon.org:2" in panels["enabled-applets"]
+    assert "panel2:center:1:macify-dock@macify.dev:22" in panels["enabled-applets"]

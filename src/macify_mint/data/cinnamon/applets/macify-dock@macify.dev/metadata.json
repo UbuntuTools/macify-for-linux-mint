@@ -1,0 +1,8 @@
+{
+    "uuid": "macify-dock@macify.dev",
+    "name": "Macify Dock",
+    "description": "The macOS Dock in Mint's bottom panel: kept and open apps, the Trash, magnification, bounce, badges, window previews and the app menu on right click.",
+    "max-instances": 1,
+    "version": "1",
+    "url": "https://github.com/UbuntuTools/macify-for-linux-mint"
+}

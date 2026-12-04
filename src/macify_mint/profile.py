@@ -117,6 +117,8 @@ def dock_icon_size(pixels: int) -> str:
 
 
 # Cinnamon applets, as panel:zone:order:uuid:id. Panel 1 is the menu bar, panel 2 the dock.
+DOCK_FRAME = 26  # what Macify Dock adds around its icons (see its applet.js)
+
 MENU_BAR_AND_DOCK = (
     "panel1:left:0:macify-menubar@macify.dev:20",
     "panel1:right:0:systray@cinnamon.org:3",
@@ -127,9 +129,9 @@ MENU_BAR_AND_DOCK = (
     # Battery, Bluetooth, Wi-Fi, Sound and Control Center, in place of Mint's own icons.
     "panel1:right:5:macify-status@macify.dev:21",
     "panel1:right:6:calendar@cinnamon.org:13",
-    # Mint's app menu opens from the dock, like Launchpad.
+    # Mint's app menu is the dock's Launchpad (its own panel button is hidden).
     "panel2:center:0:menu@cinnamon.org:0",
-    "panel2:center:1:grouped-window-list@cinnamon.org:2",
+    "panel2:center:1:macify-dock@macify.dev:22",
 )
 
 
@@ -192,7 +194,8 @@ def settings(choices: Choices) -> dict:
         # are Mint's own, so each applet keeps its settings.
         "org.cinnamon": {
             "panels-enabled": "['1:0:top', '2:0:bottom']",
-            "panels-height": "['1:28', '2:56']",
+            # The dock's panel: the icons plus the dock's padding, its dot and the gap to the edge.
+            "panels-height": f"['1:28', '2:{choices.dock_size + DOCK_FRAME}']",
             "panels-autohide": "['1:false', '2:intel']" if choices.dock_autohide else "['1:false', '2:false']",
             "enabled-applets": q_list(*MENU_BAR_AND_DOCK),
         },
