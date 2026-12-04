@@ -7,7 +7,7 @@ es el real. Cada paso tiene un título y una explicación en lenguaje simple.
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from . import __version__, apps, boot, deps, dictado, fonts, icons, profile, session, snaps, system, themes
+from . import __version__, apps, boot, cinnamon, deps, dictado, fonts, icons, profile, session, snaps, system, themes
 from .assets import busy, install_bundled_data, save_config_value
 from .i18n import _
 from .profile import Choices
@@ -73,6 +73,11 @@ def steps(choices: Choices, dry_run: bool = False) -> list[Step]:
         ),
         Step(_("macOS icons"), _("Installs the macOS-style icon set."), lambda log: themes.install_icons(dry_run, log)),
         Step(_("macOS cursor"), _("The macOS mouse pointer."), lambda log: themes.install_cursors(dry_run, log)),
+        Step(
+            _("Menu bar and dock"),
+            _("The macOS menu bar with every app's menus at the top, the apps in a dock below."),
+            lambda log: cinnamon.install_applets(dry_run, log),
+        ),
         Step(
             _("Checking every icon"),
             _("Creates missing icons and makes sure none is broken."),

@@ -10,7 +10,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from . import apps, icons, launcher, profile, snaps
+from . import apps, cinnamon, icons, launcher, profile, snaps
 from .assets import HOME, is_busy, load_config, save_config_value
 from .i18n import _
 
@@ -31,6 +31,9 @@ def refresh(log, login: bool = False) -> None:
         if upgrade.needed():
             # Una versión nueva llegó por otro camino (apt, una app vieja): sólo lo que cambió.
             upgrade.run(log)
+        if cinnamon.applets_outdated():
+            # Macify was updated: its new applet is ready for this session.
+            cinnamon.install_applets(False, log)
         apps.apply(False, log)
     if icons.THEME_DIR.exists() and icons.mac_theme_ready():
         icons.ensure_theme(False, log)
