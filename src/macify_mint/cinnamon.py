@@ -8,7 +8,8 @@ from .i18n import _
 
 APPLETS_DIR = Path.home() / ".local" / "share" / "cinnamon" / "applets"
 MENUBAR = "macify-menubar@macify.dev"
-APPLETS = (MENUBAR,)
+STATUS = "macify-status@macify.dev"
+APPLETS = (MENUBAR, STATUS)
 
 
 def _packaged(uuid: str):

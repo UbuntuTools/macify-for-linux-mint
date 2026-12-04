@@ -28,6 +28,13 @@ private voice typing included. Everything it changes is backed up first and can 
 | 🎙️ **Dictado** | Hold Super+J and speak: it types where your cursor is. Whisper runs on your computer |
 | 🩺 **Doctor & updates** | Finds and fixes problems; updates itself |
 
+## The menu bar so far
+
+<p align="center">
+  <img src="docs/images/sound-menu.png" width="49%" alt="The Sound menu: volume, output and microphone">
+  <img src="docs/images/control-center.png" width="49%" alt="Control Center: Do Not Disturb, Dark Mode and Night Shift">
+</p>
+
 ## Made for Mint
 
 Linux Mint with Cinnamon, on Ubuntu 26.04. Apps install the same way as always: apt, .deb, PPAs,

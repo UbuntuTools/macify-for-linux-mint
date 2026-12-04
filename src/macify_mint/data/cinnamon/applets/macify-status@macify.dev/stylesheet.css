@@ -1,0 +1,111 @@
+/* Macify Status: the macOS status icons, their menus and the Control Center. */
+
+.macify-status {
+    spacing: 0;
+}
+
+.macify-status-button {
+    padding: 0 7px;
+    border-radius: 6px;
+}
+
+.macify-status-button:hover,
+.macify-status-button:checked {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.macify-status-icon {
+    icon-size: 16px;
+}
+
+.macify-status-menu {
+    min-width: 280px;
+}
+
+.macify-status-header {
+    padding-top: 6px;
+    padding-bottom: 4px;
+}
+
+.macify-status-title {
+    font-size: 10.5pt;
+    font-weight: bold;
+}
+
+.macify-status-value,
+.macify-status-info {
+    color: rgba(128, 128, 128, 0.95);
+}
+
+.macify-status-info {
+    font-size: 9.5pt;
+}
+
+.macify-status-section {
+    color: rgba(128, 128, 128, 0.95);
+    font-size: 8.5pt;
+    font-weight: bold;
+    padding-bottom: 0;
+}
+
+.macify-status-check {
+    icon-size: 14px;
+}
+
+/* Sliders like macOS: a thick rounded bar. */
+.macify-status-slider .popup-slider-menu-item {
+    -slider-height: 6px;
+    -slider-handle-radius: 9px;
+    min-height: 22px;
+}
+
+/* ---------- Control Center ---------- */
+
+.macify-cc-grid {
+    spacing: 8px;
+    min-width: 300px;
+}
+
+.macify-cc-row {
+    spacing: 8px;
+}
+
+.macify-cc-tile {
+    border-radius: 14px;
+    padding: 8px 10px;
+    background-color: rgba(128, 128, 128, 0.16);
+}
+
+.macify-cc-tile:hover {
+    background-color: rgba(128, 128, 128, 0.26);
+}
+
+.macify-cc-tile-box {
+    spacing: 9px;
+}
+
+.macify-cc-tile-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    background-color: rgba(128, 128, 128, 0.30);
+}
+
+.macify-cc-tile:checked .macify-cc-tile-circle {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.macify-cc-tile-icon {
+    icon-size: 16px;
+}
+
+.macify-cc-tile-name {
+    font-size: 9.5pt;
+    font-weight: bold;
+}
+
+.macify-cc-tile-state {
+    font-size: 8.5pt;
+    color: rgba(128, 128, 128, 0.95);
+}

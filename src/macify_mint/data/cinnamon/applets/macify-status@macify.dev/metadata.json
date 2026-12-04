@@ -1,0 +1,8 @@
+{
+    "uuid": "macify-status@macify.dev",
+    "name": "Macify Status",
+    "description": "The right side of the macOS menu bar on Cinnamon: Battery, Bluetooth, Wi-Fi, Sound and Control Center, each with its own menu.",
+    "max-instances": 1,
+    "version": "1",
+    "url": "https://github.com/UbuntuTools/macify-for-linux-mint"
+}
