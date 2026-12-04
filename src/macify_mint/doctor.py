@@ -235,7 +235,7 @@ def check_boot() -> Check | None:
     if "macify.plymouth" not in next((line for line in result.stdout.splitlines() if line.startswith("Value:")), ""):
         return Check(_("Startup screen"), WARN, _("Another boot screen is active."))
     installed = Path("/usr/share/plymouth/themes/macify")
-    packaged = resources.files("macify").joinpath("data", "plymouth")
+    packaged = resources.files("macify_mint").joinpath("data", "plymouth")
 
     def outdated_file(item) -> bool:
         target = installed / item.name

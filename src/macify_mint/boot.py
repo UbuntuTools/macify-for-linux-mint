@@ -44,7 +44,7 @@ def logo_svg() -> str:
 
 def _helper() -> Path:
     """El ayudante del paquete instalado. Por seguridad, nunca uno de una carpeta del usuario."""
-    packaged = Path(str(resources.files("macify").joinpath("data", "root", "macify-root.sh")))
+    packaged = Path(str(resources.files("macify_mint").joinpath("data", "root", "macify-root.sh")))
     if packaged.is_file() and str(packaged).startswith("/usr/") and packaged.stat().st_uid == 0:
         return packaged
     raise RuntimeError(_("Startup and login screens need Macify installed from the .deb package."))
@@ -158,7 +158,7 @@ def _quote(text: str) -> str:
 
 def script_text(seconds: float | None = None, boot: float | None = None) -> str:
     """El script de arranque con el tiempo de apagado de este equipo y los textos en su idioma."""
-    text = resources.files("macify").joinpath("data", "plymouth", SCRIPT).read_text()
+    text = resources.files("macify_mint").joinpath("data", "plymouth", SCRIPT).read_text()
     values = {
         "shutdown_seconds": str(seconds or shutdown_seconds()),
         "boot_seconds": str(boot or boot_seconds()),
@@ -177,7 +177,7 @@ def build_theme() -> Path:
     """Prepara en la caché los archivos del tema de arranque Macify."""
     shutil.rmtree(BUILD_DIR, ignore_errors=True)
     BUILD_DIR.mkdir(parents=True)
-    for item in resources.files("macify").joinpath("data", "plymouth").iterdir():
+    for item in resources.files("macify_mint").joinpath("data", "plymouth").iterdir():
         (BUILD_DIR / item.name).write_bytes(item.read_bytes())
     (BUILD_DIR / SCRIPT).write_text(script_text())
     _logo().save(BUILD_DIR / "logo.png")

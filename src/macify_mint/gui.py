@@ -1003,7 +1003,7 @@ class MacifyWindow(Adw.ApplicationWindow):
 
 def install_style(display: Gdk.Display) -> None:
     """Estilo e iconos propios de la app."""
-    data = resources.files("macify").joinpath("data")
+    data = resources.files("macify_mint").joinpath("data")
     provider = Gtk.CssProvider()
     provider.load_from_string(data.joinpath("gui.css").read_text())
     # El tema del usuario (~/.config/gtk-4.0/gtk.css) carga con prioridad USER: hay que superarla.

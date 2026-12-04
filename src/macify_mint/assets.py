@@ -50,7 +50,7 @@ def assets_root() -> Path | None:
 def install_bundled_data() -> None:
     """Copia los fondos incluidos en la app a ~/.local/share/macify (archivos reales)."""
     WALLPAPER_DIR.mkdir(parents=True, exist_ok=True)
-    for item in resources.files("macify").joinpath("data", "wallpapers").iterdir():
+    for item in resources.files("macify_mint").joinpath("data", "wallpapers").iterdir():
         target = WALLPAPER_DIR / item.name
         if not target.exists():
             target.write_bytes(item.read_bytes())

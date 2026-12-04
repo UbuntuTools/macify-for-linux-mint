@@ -10,7 +10,7 @@ from .uninstall import uninstall
 
 
 def cli(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(prog="macify", description="Turn Ubuntu into a Mac.")
+    parser = argparse.ArgumentParser(prog="macify", description="Give Linux Mint a Mac-inspired look.")
     sub = parser.add_subparsers(
         dest="command",
         required=True,

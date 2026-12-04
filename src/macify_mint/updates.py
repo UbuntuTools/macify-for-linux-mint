@@ -74,7 +74,7 @@ def install(release: dict, log, progress=None) -> None:
         package.unlink()
         raise RuntimeError(_("The download does not match its published fingerprint."))
     name = subprocess.run(["dpkg-deb", "-f", str(package), "Package"], capture_output=True, text=True).stdout.strip()
-    if name != "macify":
+    if name != "macify-mint":
         package.unlink()
         raise RuntimeError(_("The download is not the Macify package."))
     log(_("Installing Macify {version}").format(version=release["version"]))

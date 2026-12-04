@@ -39,7 +39,8 @@ def command() -> list[str]:
     script = Path(sys.argv[0]).resolve()
     if script.suffix == ".pyz":
         return ["/usr/bin/python3", str(script)]
-    return ["/usr/bin/env", f"PYTHONPATH={Path(__file__).resolve().parents[1]}", "/usr/bin/python3", "-m", "macify"]
+    package_root = Path(__file__).resolve().parents[1]
+    return ["/usr/bin/env", f"PYTHONPATH={package_root}", "/usr/bin/python3", "-m", "macify_mint"]
 
 
 def ensure() -> None:
@@ -50,9 +51,9 @@ def ensure() -> None:
             path.unlink(missing_ok=True)
         return
     script = Path(sys.argv[0]).resolve()
-    exec_line = f'python3 "{script}"' if script.suffix == ".pyz" else "python3 -m macify"
+    exec_line = f'python3 "{script}"' if script.suffix == ".pyz" else "python3 -m macify_mint"
     ICON_FILE.parent.mkdir(parents=True, exist_ok=True)
-    ICON_FILE.write_bytes(resources.files("macify").joinpath("data", f"{APP_ID}.svg").read_bytes())
+    ICON_FILE.write_bytes(resources.files("macify_mint").joinpath("data", f"{APP_ID}.svg").read_bytes())
     DESKTOP_FILE.parent.mkdir(parents=True, exist_ok=True)
     if not DESKTOP_FILE.exists() or DESKTOP_FILE.read_text() != desktop_entry(exec_line):
         DESKTOP_FILE.write_text(desktop_entry(exec_line))
