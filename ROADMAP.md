@@ -1,4 +1,4 @@
-# Roadmap: Macify and Dictado on Linux Mint
+# Roadmap
 
 Every feature of Macify and Dictado, and how it is built natively on Cinnamon. Each row is a user story; the [epic](https://github.com/UbuntuTools/macify-for-linux-mint/issues/26) tracks them all.
 
