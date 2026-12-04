@@ -28,11 +28,15 @@ private voice typing included. Everything it changes is backed up first and can 
 | 🎙️ **Dictado** | Hold Super+J and speak: it types where your cursor is. Whisper runs on your computer |
 | 🩺 **Doctor & updates** | Finds and fixes problems; updates itself |
 
-## The menu bar so far
+## So far
 
 <p align="center">
   <img src="docs/images/sound-menu.png" width="49%" alt="The Sound menu: volume, output and microphone">
   <img src="docs/images/control-center.png" width="49%" alt="Control Center: Do Not Disturb, Dark Mode and Night Shift">
+</p>
+
+<p align="center">
+  <img src="docs/images/dock-previews.png" width="70%" alt="The dock with a badge, open-app dots and window previews">
 </p>
 
 ## Made for Mint

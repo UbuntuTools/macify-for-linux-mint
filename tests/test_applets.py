@@ -25,3 +25,10 @@ def test_status_icons_replace_mints_and_sit_before_the_clock():
     for mint in ("network@cinnamon.org", "sound@cinnamon.org", "power@cinnamon.org"):
         assert mint not in applets
     assert applets.index(cinnamon.STATUS) < applets.index("calendar@cinnamon.org")
+
+
+def test_dock_replaces_mints_window_list_and_follows_the_icon_size():
+    settings = profile.settings(profile.Choices(dock_size=56))["org.cinnamon"]
+    assert f"panel2:center:1:{cinnamon.DOCK}" in settings["enabled-applets"]
+    assert "grouped-window-list@cinnamon.org" not in settings["enabled-applets"]
+    assert f"'2:{56 + profile.DOCK_FRAME}'" in settings["panels-height"]

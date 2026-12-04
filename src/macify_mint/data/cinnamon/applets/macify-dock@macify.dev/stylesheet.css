@@ -1,0 +1,73 @@
+/* Macify Dock: a floating, rounded dock over a transparent panel. */
+
+.macify-dock-panel,
+.panel-bottom.macify-dock-panel {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+.macify-dock-box {
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    spacing: 4px;
+    border-radius: 18px;
+    background-color: rgba(40, 40, 46, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.macify-dock-item {
+    padding: 0;
+}
+
+.macify-dock-badge {
+    min-width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    padding: 0 5px;
+    background-color: #ff3b30;
+    color: #ffffff;
+    font-size: 8pt;
+    font-weight: bold;
+    text-align: center;
+}
+
+.macify-dock-divider {
+    width: 1px;
+    margin: 0 4px;
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+.macify-dock-label {
+    padding: 4px 10px;
+    border-radius: 7px;
+    background-color: rgba(40, 40, 46, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 10pt;
+}
+
+.macify-dock-preview {
+    padding: 10px;
+    spacing: 10px;
+    border-radius: 14px;
+    background-color: rgba(40, 40, 46, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.macify-dock-thumb {
+    padding: 6px;
+    border-radius: 9px;
+}
+
+.macify-dock-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.macify-dock-thumb-title {
+    color: #ffffff;
+    font-size: 9pt;
+    padding-top: 5px;
+    max-width: 210px;
+}
