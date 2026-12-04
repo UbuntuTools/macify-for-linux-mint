@@ -139,7 +139,8 @@ class DockItem {
     _setIcon() {
         const size = this.dock.iconSize;
         const icon = this.launchpad
-            ? new St.Icon({gicon: new Gio.ThemedIcon({names: ['view-app-grid', 'view-app-grid-symbolic']}), icon_size: size})
+            ? new St.Icon({gicon: new Gio.ThemedIcon({names: ['view-app-grid-symbolic', 'view-app-grid']}),
+                icon_size: Math.round(size * 0.6), style_class: 'macify-dock-grid'})
             : this.trash
             ? new St.Icon({icon_name: this.dock.trashFull ? 'user-trash-full' : 'user-trash', icon_size: size})
             : this.app.create_icon_texture(size);
@@ -255,6 +256,7 @@ class MacifyDock extends Applet.Applet {
             [global.window_manager, global.window_manager.connect('destroy', () => this._later())],
         ];
         this._watchTrash();
+        this._watchLook();
         this._rebuild();
         // Mint's menu applet may load after the dock.
         this._hideMenuId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1500, () => {
@@ -273,6 +275,44 @@ class MacifyDock extends Applet.Applet {
             this._rebuild();
             return GLib.SOURCE_REMOVE;
         });
+    }
+
+    // The glass, as Macify paints it on GNOME: tinted with the wallpaper, dark or light with the
+    // appearance. Macify writes the colors to look.json; the theme says which appearance is on.
+    _watchLook() {
+        this._lookFile = Gio.File.new_for_path(GLib.build_filenamev([GLib.get_user_config_dir(), 'macify', 'look.json']));
+        try {
+            this._lookMonitor = this._lookFile.monitor_file(Gio.FileMonitorFlags.NONE, null);
+            this._lookMonitor.connect('changed', () => this._readLook());
+        } catch (e) {
+            this._lookMonitor = null;
+        }
+        this._themeSettings = new Gio.Settings({schema_id: 'org.cinnamon.theme'});
+        this._themeId = this._themeSettings.connect('changed::name', () => this._paintGlass());
+        this._readLook();
+    }
+
+    _readLook() {
+        this._glass = null;
+        try {
+            const [, bytes] = this._lookFile.load_contents(null);
+            this._glass = JSON.parse(new TextDecoder().decode(bytes)).dock || null;
+        } catch (e) {
+            // No look file yet: the stylesheet's glass.
+        }
+        this._paintGlass();
+    }
+
+    _paintGlass() {
+        const spacing = Math.round(this.iconSize * 0.22);
+        let style = `spacing: ${spacing}px; padding: 6px ${spacing}px;`;
+        const dark = /dark/i.test(this._themeSettings.get_string('name'));
+        const glass = this._glass && this._glass[dark ? 'dark' : 'light'];
+        if (glass)
+            style += ` background-color: ${glass.background}; border-color: ${glass.border};`;
+        this._box.set_style(style);
+        if (this._divider && glass)
+            this._divider.set_style(`background-color: ${glass.separator};`);
     }
 
     _watchTrash() {
@@ -314,7 +354,6 @@ class MacifyDock extends Applet.Applet {
         const old = new Map(this._items.filter(i => i.app).map(i => [i.app.get_id(), i]));
         const items = wanted.map(app => old.get(app.get_id()) || new DockItem(this, {app}));
         const launchpad = this._items.find(i => i.launchpad) || new DockItem(this, {launchpad: true});
-        items.unshift(launchpad);
         const trash = this._items.find(i => i.trash) || new DockItem(this, {trash: true});
         for (const item of this._items) {
             if (!items.includes(item) && item !== trash)
@@ -325,10 +364,13 @@ class MacifyDock extends Applet.Applet {
             this._box.add_child(item.actor);
             item.update();
         });
-        this._box.add_child(new St.Widget({style_class: 'macify-dock-divider', y_align: Clutter.ActorAlign.CENTER,
-            height: Math.round(this.iconSize * 0.7)}));
+        this._divider = new St.Widget({style_class: 'macify-dock-divider', y_align: Clutter.ActorAlign.CENTER,
+            height: Math.round(this.iconSize * 0.7)});
+        this._box.add_child(this._divider);
         this._box.add_child(trash.actor);
-        this._items = [...items, trash];
+        this._box.add_child(launchpad.actor);
+        this._items = [...items, trash, launchpad];
+        this._paintGlass();
         this._queueIconGeometry();
     }
 
@@ -571,6 +613,9 @@ class MacifyDock extends Applet.Applet {
             GLib.source_remove(this._leaveId);
         if (this._trashMonitor)
             this._trashMonitor.cancel();
+        if (this._lookMonitor)
+            this._lookMonitor.cancel();
+        this._themeSettings.disconnect(this._themeId);
         this.badges.destroy();
         if (this._menu)
             this._menu.destroy();

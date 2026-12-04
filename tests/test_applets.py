@@ -70,3 +70,29 @@ def test_system_reports_icon_hidden_until_uninstall():
     from macify_mint import session
 
     assert "Hidden=true" in session._files()[session.NO_REPORTS_ICON]
+
+
+def test_mint_settings_gets_the_mac_gear(tmp_path, monkeypatch):
+    from macify_mint import icons
+
+    system = tmp_path / "system"
+    system.mkdir()
+    launcher = system / "cinnamon-settings.desktop"
+    launcher.write_text(
+        "[Desktop Entry]\nType=Application\nName=System Settings\nExec=cinnamon-settings\nIcon=preferences-desktop\n"
+    )
+    overrides = tmp_path / "overrides"
+    monkeypatch.setattr(icons, "OVERRIDES_DIR", overrides)
+    monkeypatch.setattr(icons, "THEME_DIR", tmp_path / "theme")
+    monkeypatch.setattr(icons, "app_entries", lambda: {launcher.name: launcher})
+    monkeypatch.setattr(icons, "load_window_classes", dict)
+    monkeypatch.setattr(icons, "base_theme", lambda: "WhiteSur-dark")
+    monkeypatch.setattr(icons, "_theme_stems", lambda _theme: {"org.gnome.Settings", "preferences-desktop"})
+    icons.generate(False, lambda _msg: None)
+    assert "Icon=org.gnome.Settings" in (overrides / "cinnamon-settings.desktop").read_text()
+
+
+def test_dock_glass_follows_the_appearance():
+    glass = profile._dock_glass(profile.Path("/nonexistent.png"))
+    assert glass["dark"]["background"].startswith("rgba(31, 31, 36")
+    assert glass["light"]["background"].startswith("rgba(255, 255, 255")
