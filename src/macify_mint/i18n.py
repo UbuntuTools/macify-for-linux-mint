@@ -17,7 +17,7 @@ def language() -> str:
 
 SPANISH = {
     # Asistente
-    "Goodbye, Ubuntu style. Hello, macOS style.": "Adiós, estilo Ubuntu. Bienvenido, estilo macOS.",
+    "Goodbye, Mint style. Hello, macOS style.": "Adiós, estilo Mint. Bienvenido, estilo macOS.",
     "session": "sesión",
     "unknown": "desconocida",
     "Get Started": "Comenzar",
@@ -226,7 +226,7 @@ SPANISH = {
     "Look, wallpaper and dock, live.": "Estilo, fondo y dock, en vivo.",
     "Updates, errors and repairs.": "Actualizaciones, errores y reparaciones.",
     "Every step again, from the start.": "Todos los pasos de nuevo, desde el principio.",
-    "Ubuntu settings as they were.": "Los ajustes de Ubuntu como estaban.",
+    "Mint settings as they were.": "Los ajustes de Mint como estaban.",
     "Remove all of Macify's changes.": "Quita todos los cambios de Macify.",
     "Version {version} (update check skipped).": "Versión {version} (sin revisar actualizaciones).",
     "Version {version} is available.": "La versión {version} está disponible.",

@@ -21,8 +21,8 @@ def desktop_entry(exec_line: str) -> str:
     return (
         "[Desktop Entry]\n"
         "Name=Macify\n"
-        "Comment=Turn Ubuntu into a Mac in one click\n"
-        "Comment[es]=Convierte Ubuntu en un Mac con un clic\n"
+        "Comment=Give Linux Mint a Mac-inspired look in one click\n"
+        "Comment[es]=Dale a Linux Mint un estilo Mac con un clic\n"
         f"Exec={exec_line}\n"
         f"Icon={APP_ID}\n"
         "Terminal=false\n"

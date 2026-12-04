@@ -189,7 +189,7 @@ class MacifyWindow(Adw.ApplicationWindow):
         for widget in (
             icon,
             self.hello,
-            text(_("Goodbye, Ubuntu style. Hello, macOS style."), "mf-subtitle", center=True),
+            text(_("Goodbye, Mint style. Hello, macOS style."), "mf-subtitle", center=True),
             system_line,
             start,
             text(_("Everything can be undone from Macify."), "mf-small", center=True),
@@ -616,7 +616,7 @@ class MacifyWindow(Adw.ApplicationWindow):
             self._tile(
                 "edit-undo-symbolic",
                 _("Restore Original Settings"),
-                _("Ubuntu settings as they were."),
+                _("Mint settings as they were."),
                 lambda: self._run_maintenance(_("Restoring…"), lambda log: system.restore(False, log)),
             ),
             1,

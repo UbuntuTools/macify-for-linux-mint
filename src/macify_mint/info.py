@@ -17,11 +17,11 @@ def _os_name() -> str:
     return "Linux"
 
 
-def _gnome_version() -> str:
-    if shutil.which("gnome-shell") is None:
-        return "GNOME no detectado"
-    result = subprocess.run(["gnome-shell", "--version"], capture_output=True, text=True)
-    return result.stdout.strip() or "GNOME"
+def _cinnamon_version() -> str:
+    if shutil.which("cinnamon") is None:
+        return "Cinnamon not found"
+    result = subprocess.run(["cinnamon", "--version"], capture_output=True, text=True)
+    return result.stdout.strip() or "Cinnamon"
 
 
 def summary() -> dict[str, str]:
@@ -29,6 +29,6 @@ def summary() -> dict[str, str]:
 
     return {
         "os": _os_name(),
-        "desktop": _gnome_version(),
+        "desktop": _cinnamon_version(),
         "session": (os.environ.get("XDG_SESSION_TYPE") or _("unknown")).capitalize(),
     }
