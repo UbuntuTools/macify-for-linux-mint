@@ -36,7 +36,8 @@ private voice typing included. Everything it changes is backed up first and can 
 </p>
 
 <p align="center">
-  <img src="docs/images/dock-previews.png" width="70%" alt="The dock with a badge, open-app dots and window previews">
+  <img src="docs/images/now-playing.png" width="44%" alt="Live Activities: the island and Now Playing with a volume per app">
+  <img src="docs/images/dock-previews.png" width="54%" alt="The dock with a badge, open-app dots and window previews">
 </p>
 
 ## Made for Mint

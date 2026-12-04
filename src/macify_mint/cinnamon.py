@@ -10,8 +10,9 @@ CINNAMON_DIR = Path.home() / ".local" / "share" / "cinnamon"
 MENUBAR = "macify-menubar@macify.dev"
 STATUS = "macify-status@macify.dev"
 DOCK = "macify-dock@macify.dev"
+LIVE = "macify-live@macify.dev"
 MAGIC_LAMP = "macify-magic-lamp@macify.dev"
-APPLETS = (MENUBAR, STATUS, DOCK)
+APPLETS = (MENUBAR, STATUS, DOCK, LIVE)
 EXTENSIONS = (MAGIC_LAMP,)
 # (kind, uuid): every xlet Macify ships, by the folder it goes in.
 XLETS = tuple(("applets", uuid) for uuid in APPLETS) + tuple(("extensions", uuid) for uuid in EXTENSIONS)

@@ -39,3 +39,8 @@ def test_magic_lamp_follows_the_choice():
     off = profile.settings(profile.Choices(magic_lamp=False))["org.cinnamon"]["enabled-extensions"]
     assert cinnamon.MAGIC_LAMP in on
     assert off == "@as []"
+
+
+def test_live_activities_sit_in_the_middle_of_the_menu_bar():
+    applets = profile.settings(profile.Choices())["org.cinnamon"]["enabled-applets"]
+    assert f"panel1:center:0:{cinnamon.LIVE}" in applets
