@@ -14,6 +14,7 @@ const Applet = imports.ui.applet;
 const AppFavorites = imports.ui.appFavorites;
 const AppletManager = imports.ui.appletManager;
 const Cinnamon = imports.gi.Cinnamon;
+const Cairo = imports.cairo;
 const Clutter = imports.gi.Clutter;
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
@@ -69,6 +70,28 @@ class Badges {
     }
 }
 
+// The open-app dot: round, as on a Mac. Drawn once and shared by every icon.
+const DOT = 5;
+let _dotImage = null;
+
+function dotImage() {
+    if (_dotImage)
+        return _dotImage;
+    _dotImage = new Clutter.Canvas({width: DOT, height: DOT});
+    _dotImage.connect('draw', (_canvas, cr, width, height) => {
+        cr.setOperator(Cairo.Operator.CLEAR);
+        cr.paint();
+        cr.setOperator(Cairo.Operator.OVER);
+        cr.setSourceRGBA(1, 1, 1, 0.85);
+        cr.arc(width / 2, height / 2, width / 2, 0, 2 * Math.PI);
+        cr.fill();
+        cr.$dispose();
+        return true;
+    });
+    _dotImage.invalidate();
+    return _dotImage;
+}
+
 // ---------- one icon ----------
 
 class DockItem {
@@ -86,9 +109,8 @@ class DockItem {
         this.iconBin.set_pivot_point(0.5, 1);
         this.actor.add_child(this.iconBin);
         // A plain actor: inside Cinnamon's panel a styled St widget this small gets a broken height.
-        this.dot = new Clutter.Actor({width: 4, height: 4, visible: false,
-            background_color: new Clutter.Color({red: 255, green: 255, blue: 255, alpha: 217})});
-        this.dot.set_position(Math.round(size / 2 - 2), dock.itemHeight - 4);
+        this.dot = new Clutter.Actor({width: DOT, height: DOT, visible: false, content: dotImage()});
+        this.dot.set_position(Math.round((size - DOT) / 2), dock.itemHeight - DOT);
         this.actor.add_child(this.dot);
         this.badge = new St.Label({style_class: 'macify-dock-badge', visible: false});
         this.iconBin.add_style_class_name('macify-dock-icon');
@@ -189,7 +211,7 @@ class DockItem {
         const width = Math.round(size * scale);
         this.actor.width = width;
         this.iconBin.x = Math.round((width - size) / 2);
-        this.dot.x = Math.round(width / 2 - 2);
+        this.dot.x = Math.round((width - DOT) / 2);
         this.iconBin.set_scale(scale, scale);
     }
 
@@ -206,8 +228,7 @@ class MacifyDock extends Applet.Applet {
         super(orientation, panelHeight, instanceId);
         this.setAllowedLayout(Applet.AllowedLayout.HORIZONTAL);
         this.orientation = orientation;
-        this.itemHeight = Math.max(24, panelHeight - FRAME);
-        this.iconSize = this.itemHeight - 6;     // room for the open-app dot
+        this._setSizes(panelHeight);
         this.actor.add_style_class_name('macify-dock');
         this.panel.actor.add_style_class_name('macify-dock-panel');
         this.menuManager = new PopupMenu.PopupMenuManager(this);
@@ -521,6 +542,19 @@ class MacifyDock extends Applet.Applet {
                 this._items.forEach(i => i.setScale(1));
         });
         menu.open(true);
+    }
+
+    _setSizes(panelHeight) {
+        this.itemHeight = Math.max(24, panelHeight - FRAME);
+        this.iconSize = this.itemHeight - 6;     // room for the open-app dot
+    }
+
+    // Cinnamon may build the dock before the panel reaches its final height: follow it.
+    on_panel_height_changed() {
+        this._setSizes(this._panelHeight);
+        this._items.forEach(item => item.destroy());
+        this._items = [];
+        this._rebuild();
     }
 
     on_applet_removed_from_panel() {

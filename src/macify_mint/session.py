@@ -15,6 +15,9 @@ from .assets import HOME, is_busy, load_config, save_config_value
 from .i18n import _
 
 AUTOSTART = HOME / ".config" / "autostart" / "dev.macify.Refresh.desktop"
+# Mint's System Reports icon in the menu bar: macOS has nothing like it. The reports stay in
+# the System Reports app; uninstalling brings the icon back.
+NO_REPORTS_ICON = HOME / ".config" / "autostart" / "mintreport.desktop"
 UNIT_DIR = HOME / ".config" / "systemd" / "user"
 SERVICE = "macify-icons.service"
 PATH_UNIT = "macify-icons.path"
@@ -64,6 +67,7 @@ def _files() -> dict[Path, str]:
             f"Exec={run} refresh --login\n"
             "NoDisplay=true\nX-GNOME-Autostart-enabled=true\n"
         ),
+        NO_REPORTS_ICON: "[Desktop Entry]\nType=Application\nName=System Reports\nExec=mintreport-tray\nHidden=true\n",
         UNIT_DIR / SERVICE: (
             "[Unit]\nDescription=Macify: icono y tema estilo Mac para apps nuevas\n\n"
             f"[Service]\nType=oneshot\nExecStart={run} refresh\n"
@@ -92,13 +96,13 @@ def install(dry_run: bool, log) -> None:
 
 
 def remove(dry_run: bool, log) -> None:
-    for path in (AUTOSTART, UNIT_DIR / SERVICE, UNIT_DIR / PATH_UNIT):
+    for path in (AUTOSTART, NO_REPORTS_ICON, UNIT_DIR / SERVICE, UNIT_DIR / PATH_UNIT):
         if path.exists():
             log(_("Remove {path}").format(path=path))
     if dry_run:
         return
     if shutil.which("systemctl"):
         subprocess.run(["systemctl", "--user", "disable", "--now", PATH_UNIT], check=False, capture_output=True)
-    for path in (AUTOSTART, UNIT_DIR / SERVICE, UNIT_DIR / PATH_UNIT):
+    for path in (AUTOSTART, NO_REPORTS_ICON, UNIT_DIR / SERVICE, UNIT_DIR / PATH_UNIT):
         path.unlink(missing_ok=True)
     subprocess.run(["systemctl", "--user", "daemon-reload"], check=False)

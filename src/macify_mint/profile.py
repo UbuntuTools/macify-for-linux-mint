@@ -123,14 +123,14 @@ MENU_BAR_AND_DOCK = (
     "panel1:left:0:macify-menubar@macify.dev:20",
     # Live Activities: the island in the middle of the menu bar.
     "panel1:center:0:macify-live@macify.dev:23",
+    # Apps' own icons, as on a Mac. No drives or notifications icon: macOS has neither in its
+    # menu bar (drives show in Files, notifications still pop up).
     "panel1:right:0:systray@cinnamon.org:3",
     "panel1:right:1:xapp-status@cinnamon.org:4",
-    "panel1:right:2:notifications@cinnamon.org:5",
-    "panel1:right:3:removable-drives@cinnamon.org:7",
-    "panel1:right:4:keyboard@cinnamon.org:8",
+    "panel1:right:2:keyboard@cinnamon.org:8",
     # Battery, Bluetooth, Wi-Fi, Sound and Control Center, in place of Mint's own icons.
-    "panel1:right:5:macify-status@macify.dev:21",
-    "panel1:right:6:calendar@cinnamon.org:13",
+    "panel1:right:3:macify-status@macify.dev:21",
+    "panel1:right:4:calendar@cinnamon.org:13",
     # Mint's app menu is the dock's Launchpad (its own panel button is hidden).
     "panel2:center:0:menu@cinnamon.org:0",
     "panel2:center:1:macify-dock@macify.dev:22",
@@ -203,6 +203,8 @@ def settings(choices: Choices) -> dict:
             # Minimizing into the Dock icon, like the macOS genie effect.
             "enabled-extensions": q_list("macify-magic-lamp@macify.dev") if choices.magic_lamp else "@as []",
         },
+        # Update Manager's icon only when there are updates or an error, not all the time.
+        "com.linuxmint.updates": {"hide-systray": "true"},
         # Cmd (Super) + ` switches between windows of the same app, like macOS.
         "org.cinnamon.desktop.keybindings.wm": {
             "switch-group": q_list("<Super>grave"),
