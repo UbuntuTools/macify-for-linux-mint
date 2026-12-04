@@ -1,0 +1,8 @@
+{
+    "uuid": "macify-live@macify.dev",
+    "name": "Macify Live Activities",
+    "description": "A pill in the middle of the menu bar for what is happening: music with Now Playing and a volume per app, charging, connection and Dictado.",
+    "max-instances": 1,
+    "version": "1",
+    "url": "https://github.com/UbuntuTools/macify-for-linux-mint"
+}

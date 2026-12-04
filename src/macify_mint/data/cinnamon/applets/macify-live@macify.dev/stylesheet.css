@@ -1,0 +1,128 @@
+/* Macify Live Activities: the island and Now Playing. */
+
+.macify-island {
+    background-color: rgba(12, 12, 14, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 999px;
+    padding: 0 12px 0 8px;
+    margin: 2px 0;
+    spacing: 8px;
+    color: #ffffff;
+}
+
+.macify-island:hover {
+    background-color: rgba(30, 30, 34, 0.92);
+}
+
+.macify-island-icon {
+    color: #ffffff;
+}
+
+/* Dictado: listening (red microphone), writing (blue), recording (red border). */
+.macify-island-voice-recording .macify-island-icon,
+.macify-island-voice-rec .macify-island-icon {
+    color: #ff453a;
+}
+
+.macify-island-voice-processing .macify-island-icon {
+    color: #0a84ff;
+}
+
+.macify-island.macify-island-voice-rec {
+    border-color: rgba(255, 69, 58, 0.95);
+}
+
+.macify-island-label {
+    font-size: 9pt;
+    font-weight: bold;
+    max-width: 320px;
+}
+
+/* ---------- Now Playing ---------- */
+
+.macify-np-menu .popup-menu-content {
+    padding: 14px;
+    min-width: 320px;
+}
+
+.macify-np.popup-menu-item {
+    padding: 0;
+}
+
+.macify-np-box {
+    spacing: 10px;
+}
+
+.macify-np-header {
+    spacing: 12px;
+}
+
+.macify-np-sources {
+    spacing: 6px;
+}
+
+.macify-np-source {
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 8.5pt;
+    background-color: rgba(128, 128, 128, 0.16);
+}
+
+.macify-np-source:hover {
+    background-color: rgba(128, 128, 128, 0.28);
+}
+
+.macify-np-source:checked {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.macify-np-art {
+    border-radius: 10px;
+}
+
+.macify-np-title {
+    font-size: 10.5pt;
+    font-weight: bold;
+}
+
+.macify-np-artist,
+.macify-np-time {
+    font-size: 9pt;
+    color: rgba(128, 128, 128, 1);
+}
+
+.macify-np-app,
+.macify-np-stream-name,
+.macify-np-volume-label {
+    font-size: 8.5pt;
+    color: rgba(128, 128, 128, 0.9);
+}
+
+.macify-np-controls {
+    spacing: 22px;
+}
+
+.macify-np-button {
+    border-radius: 999px;
+    padding: 8px;
+}
+
+.macify-np-button:hover {
+    background-color: rgba(128, 128, 128, 0.18);
+}
+
+.macify-np-volume {
+    spacing: 8px;
+}
+
+.macify-np-streams {
+    spacing: 8px;
+}
+
+/* Thick, rounded sliders like the Sound menu. */
+.macify-np-slider {
+    -slider-height: 6px;
+    -slider-handle-radius: 9px;
+    min-height: 22px;
+}

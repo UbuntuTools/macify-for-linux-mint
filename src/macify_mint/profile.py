@@ -121,6 +121,8 @@ DOCK_FRAME = 26  # what Macify Dock adds around its icons (see its applet.js)
 
 MENU_BAR_AND_DOCK = (
     "panel1:left:0:macify-menubar@macify.dev:20",
+    # Live Activities: the island in the middle of the menu bar.
+    "panel1:center:0:macify-live@macify.dev:23",
     "panel1:right:0:systray@cinnamon.org:3",
     "panel1:right:1:xapp-status@cinnamon.org:4",
     "panel1:right:2:notifications@cinnamon.org:5",
