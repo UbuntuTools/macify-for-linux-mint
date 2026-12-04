@@ -118,7 +118,7 @@ def dock_icon_size(pixels: int) -> str:
 
 # Cinnamon applets, as panel:zone:order:uuid:id. Panel 1 is the menu bar, panel 2 the dock.
 MENU_BAR_AND_DOCK = (
-    "panel1:left:0:menu@cinnamon.org:0",
+    "panel1:left:0:macify-menubar@macify.dev:20",
     "panel1:right:0:systray@cinnamon.org:3",
     "panel1:right:1:xapp-status@cinnamon.org:4",
     "panel1:right:2:notifications@cinnamon.org:5",
@@ -128,7 +128,9 @@ MENU_BAR_AND_DOCK = (
     "panel1:right:6:sound@cinnamon.org:11",
     "panel1:right:7:power@cinnamon.org:12",
     "panel1:right:8:calendar@cinnamon.org:13",
-    "panel2:center:0:grouped-window-list@cinnamon.org:2",
+    # Mint's app menu opens from the dock, like Launchpad.
+    "panel2:center:0:menu@cinnamon.org:0",
+    "panel2:center:1:grouped-window-list@cinnamon.org:2",
 )
 
 

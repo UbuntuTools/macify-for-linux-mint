@@ -4,7 +4,7 @@ import glob
 import shutil
 from pathlib import Path
 
-from . import apps, boot, dictado, fonts, icons, launcher, session, system
+from . import apps, boot, cinnamon, dictado, fonts, icons, launcher, session, system
 from .assets import CACHE_DIR, CONFIG_DIR, DATA_DIR
 from .i18n import _
 
@@ -45,6 +45,7 @@ def uninstall(dry_run: bool, log) -> None:
     apps.restore(dry_run, log)
     session.remove(dry_run, log)
     system.restore(dry_run, log)
+    cinnamon.remove(dry_run, log)
     icons.remove(dry_run, log)
     fonts.remove(dry_run, log)
     launcher.remove(dry_run, log)

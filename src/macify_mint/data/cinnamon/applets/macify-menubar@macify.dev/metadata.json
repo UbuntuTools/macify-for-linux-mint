@@ -1,0 +1,8 @@
+{
+    "uuid": "macify-menubar@macify.dev",
+    "name": "Macify Menu Bar",
+    "description": "The macOS menu bar on Cinnamon: the system menu, the active app in bold and its File, Edit, View, Go, Window and Help menus.",
+    "max-instances": 1,
+    "version": "1",
+    "url": "https://github.com/UbuntuTools/macify-for-linux-mint"
+}
