@@ -56,3 +56,17 @@ def test_short_clock_turns_on_and_back_off(tmp_path, monkeypatch):
     assert data["custom-format"]["value"] == cinnamon.CLOCK_FORMAT
     cinnamon._write_clock(False)
     assert json.loads(settings.read_text())["use-custom-format"]["value"] is False
+
+
+def test_menu_bar_keeps_only_mac_icons():
+    settings = profile.settings(profile.Choices())
+    applets = settings["org.cinnamon"]["enabled-applets"]
+    assert "removable-drives@cinnamon.org" not in applets
+    assert "notifications@cinnamon.org" not in applets
+    assert settings["com.linuxmint.updates"]["hide-systray"] == "true"
+
+
+def test_system_reports_icon_hidden_until_uninstall():
+    from macify_mint import session
+
+    assert "Hidden=true" in session._files()[session.NO_REPORTS_ICON]
