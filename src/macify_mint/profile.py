@@ -124,10 +124,9 @@ MENU_BAR_AND_DOCK = (
     "panel1:right:2:notifications@cinnamon.org:5",
     "panel1:right:3:removable-drives@cinnamon.org:7",
     "panel1:right:4:keyboard@cinnamon.org:8",
-    "panel1:right:5:network@cinnamon.org:10",
-    "panel1:right:6:sound@cinnamon.org:11",
-    "panel1:right:7:power@cinnamon.org:12",
-    "panel1:right:8:calendar@cinnamon.org:13",
+    # Battery, Bluetooth, Wi-Fi, Sound and Control Center, in place of Mint's own icons.
+    "panel1:right:5:macify-status@macify.dev:21",
+    "panel1:right:6:calendar@cinnamon.org:13",
     # Mint's app menu opens from the dock, like Launchpad.
     "panel2:center:0:menu@cinnamon.org:0",
     "panel2:center:1:grouped-window-list@cinnamon.org:2",
