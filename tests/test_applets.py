@@ -44,3 +44,15 @@ def test_magic_lamp_follows_the_choice():
 def test_live_activities_sit_in_the_middle_of_the_menu_bar():
     applets = profile.settings(profile.Choices())["org.cinnamon"]["enabled-applets"]
     assert f"panel1:center:0:{cinnamon.LIVE}" in applets
+
+
+def test_short_clock_turns_on_and_back_off(tmp_path, monkeypatch):
+    settings = tmp_path / "13.json"
+    settings.write_text(json.dumps({"use-custom-format": {"type": "switch", "default": False, "value": False}}))
+    monkeypatch.setattr(cinnamon, "CLOCK_SETTINGS", settings)
+    cinnamon.short_clock(False, lambda _m: None)
+    data = json.loads(settings.read_text())
+    assert data["use-custom-format"]["value"] is True
+    assert data["custom-format"]["value"] == cinnamon.CLOCK_FORMAT
+    cinnamon._write_clock(False)
+    assert json.loads(settings.read_text())["use-custom-format"]["value"] is False
