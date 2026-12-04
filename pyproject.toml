@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "macify-mint"
+dynamic = ["version"]
+description = "A calm, macOS-inspired desktop for Ubuntu — fully reversible"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Jose David Carranza Angarita" }]
+requires-python = ">=3.12"
+# Runtime libraries come from Ubuntu (python3-gi, python3-pil, GTK 4,
+# libadwaita); the .deb declares them. Nothing is installed from PyPI.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8"]
+
+[project.urls]
+Homepage = "https://github.com/UbuntuTools/macify-for-linux-mint"
+Source = "https://github.com/UbuntuTools/macify-for-linux-mint"
+Issues = "https://github.com/UbuntuTools/macify-for-linux-mint/issues"
+Changelog = "https://github.com/UbuntuTools/macify-for-linux-mint/blob/main/ROADMAP.md"
+
+[project.scripts]
+macify = "macify_mint.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "macify_mint.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+macify_mint = ["data/**/*"]
+
+# --- Ruff -------------------------------------------------------------------
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # typographic characters (…, ’, –) are intended in UI text
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/macify_mint/i18n.py" = ["E501"]  # translation table: one sentence per line
+
+# --- Pytest -----------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["macify_mint"]
